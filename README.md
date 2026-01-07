@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bizzy’s Backup v1
 
-## Getting Started
+A secure, user-authenticated backup platform built with **Next.js (App Router)** and **Supabase**, designed to allow users to upload and manage private backups in their own isolated storage folders.
 
-First, run the development server:
+This repository currently represents **Phase 1: Auth + Secure Storage Foundations**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 15 (App Router)
+- TypeScript
+- Supabase
+  - Authentication
+  - Storage (private buckets)
+- Tailwind CSS
+- Modern Supabase SSR APIs (non-deprecated)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ✅ Current Features
 
-To learn more about Next.js, take a look at the following resources:
+### Authentication
+- Email + password authentication via Supabase
+- Server-side user enforcement using a `requireUser()` pattern
+- Automatic redirect to login for unauthenticated access
+- Strong typing using Supabase `User` types
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Storage
+- Private Supabase Storage bucket: `backups`
+- Row-level policies enforcing:
+  - Users can only INSERT, SELECT, and DELETE within their own folder
+  - Bucket is private (no public access)
+- Policy-driven security (no client trust)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Architecture
+- Server-side Supabase client factory (SSR-safe)
+- Clear separation of client, server, and auth logic
+- No deprecated Supabase APIs
+- Cookie handling aligned with upcoming Supabase changes (`getAll` / `setAll`)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📁 Project Structure (Relevant Parts)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```txt
+app/
+  ├─ login/
+  ├─ dashboard/
+  └─ layout.tsx
+
+lib/
+  └─ supabase/
+      ├─ client.ts
+      ├─ server.ts
+      └─ auth.ts
+
+components/
+  └─ auth/
+
+styles/
+  └─ globals.css
